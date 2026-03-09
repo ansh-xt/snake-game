@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Snake Game</title>
+    <meta name="theme-color" content="#0B1020" />
+    <meta name="description" content="Play Snake in your browser. Mobile-friendly, swipe controls, and offline-ready." />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <div class="title-wrap">
+            <div class="title">Snake Game</div>
+            <div class="subtitle">Arrow keys / WASD · Space to pause</div>
+          </div>
+        </div>
+
+        <div class="stats" aria-label="Game stats">
+          <div class="pill">
+            <div class="pill-label">Score</div>
+            <div class="pill-value" id="score">0</div>
+          </div>
+          <div class="pill">
+            <div class="pill-label">Best</div>
+            <div class="pill-value" id="best">0</div>
+          </div>
+          <div class="pill">
+            <div class="pill-label">Time</div>
+            <div class="pill-value" id="time">0:00</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="board-card" aria-label="Snake board">
+          <div class="board-wrap">
+            <canvas id="board" width="640" height="640" aria-label="Game canvas"></canvas>
+            <div class="overlay" id="overlay" aria-live="polite">
+              <div class="overlay-card">
+                <div class="overlay-title" id="overlayTitle">Snake Game</div>
+                <div class="overlay-text" id="overlayText">
+                  Press <kbd>Enter</kbd> to start. Use <kbd>WASD</kbd> or <kbd>←↑→↓</kbd>.
+                </div>
+                <div class="overlay-actions">
+                  <button class="btn primary" id="btnStart" type="button">Start</button>
+                  <button class="btn" id="btnHow" type="button">How to play</button>
+                </div>
+                <div class="overlay-help" id="help" hidden>
+                  <ul>
+                    <li>Eat food to grow and score points.</li>
+                    <li>Avoid walls and your own tail.</li>
+                    <li><kbd>Space</kbd> toggles pause.</li>
+                    <li><kbd>R</kbd> restarts any time.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls">
+            <div class="control-row">
+              <button class="btn" id="btnPause" type="button">Pause</button>
+              <button class="btn" id="btnRestart" type="button">Restart</button>
+            </div>
+
+            <div class="control-row">
+              <label class="select">
+                <span>Speed</span>
+                <select id="speed">
+                  <option value="6">Chill</option>
+                  <option value="9" selected>Normal</option>
+                  <option value="13">Fast</option>
+                  <option value="18">Ultra</option>
+                </select>
+              </label>
+
+              <label class="select">
+                <span>Mode</span>
+                <select id="mode">
+                  <option value="classic" selected>Classic</option>
+                  <option value="wrap">No walls</option>
+                  <option value="timed">Timed 60s</option>
+                  <option value="obstacles">Obstacles</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="control-row">
+              <label class="toggle">
+                <input id="wrapWalls" type="checkbox" />
+                <span>Wrap walls</span>
+              </label>
+              <label class="toggle">
+                <input id="showPad" type="checkbox" />
+                <span>On-screen controls</span>
+              </label>
+            </div>
+
+            <div class="control-row control-row-stack">
+              <div class="settings">
+                <label class="toggle small">
+                  <input id="enableSound" type="checkbox" checked />
+                  <span>Sound</span>
+                </label>
+                <label class="toggle small">
+                  <input id="enableVibrate" type="checkbox" />
+                  <span>Vibration</span>
+                </label>
+                <label class="toggle small">
+                  <input id="reduceMotion" type="checkbox" />
+                  <span>Reduce motion</span>
+                </label>
+              </div>
+
+              <label class="select theme-select">
+                <span>Theme</span>
+                <select id="theme">
+                  <option value="neon" selected>Neon</option>
+                  <option value="retro">Retro</option>
+                  <option value="dark">Dark</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="pad" id="dpad" hidden aria-label="On-screen controls">
+              <div class="pad-row">
+                <button class="btn pad-btn" data-dir="up" type="button">▲</button>
+              </div>
+              <div class="pad-row">
+                <button class="btn pad-btn" data-dir="left" type="button">◀</button>
+                <button class="btn pad-btn" data-dir="down" type="button">▼</button>
+                <button class="btn pad-btn" data-dir="right" type="button">▶</button>
+              </div>
+            </div>
+
+            <div class="panels">
+              <div class="panel-section">
+                <div class="panel-title">Top scores</div>
+                <ol class="panel-list" id="leaderboard"></ol>
+              </div>
+              <div class="panel-section">
+                <div class="panel-title">Stats</div>
+                <div class="panel-body" id="stats"></div>
+              </div>
+            </div>
+
+            <div class="hint">
+              Tip: On mobile, swipe on the board or use the on-screen arrows.
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>Built by Ansh. No installs needed.</span>
+      </footer>
+    </div>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>

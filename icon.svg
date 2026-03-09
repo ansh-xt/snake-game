@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Snake icon">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#2DE2E6"/>
+      <stop offset="1" stop-color="#7C5CFF"/>
+    </linearGradient>
+    <radialGradient id="bg" cx="35%" cy="25%" r="85%">
+      <stop offset="0" stop-color="#101942"/>
+      <stop offset="1" stop-color="#070A12"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="120" fill="url(#bg)"/>
+  <path d="M164 290c0-66 58-120 132-120h38c41 0 74-33 74-74 0-41-33-74-74-74H222"
+        fill="none" stroke="url(#g)" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M348 290c0 66-58 120-132 120h-48c-41 0-74 33-74 74 0 41 33 74 74 74h130"
+        fill="none" stroke="url(#g)" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="356" cy="170" r="16" fill="#070A12" opacity="0.6"/>
+  <circle cx="306" cy="170" r="16" fill="#070A12" opacity="0.6"/>
+</svg>
