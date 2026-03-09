@@ -1,41 +1,19 @@
-## Snake (static website)
+🐍 Snake Game — Built by Ansh
 
-### Run it
+A modern, feature-rich Snake Game that runs entirely in the browser. 
+No installs, no frameworks — pure HTML, CSS & JavaScript!
 
-- **Fastest**: double-click `index.html`
-- **Recommended** (local server; avoids any browser file restrictions):
+🎮 Features:
+- 4 Game modes: Classic, No Walls, Timed 60s, Obstacles
+- 4 Speed levels: Chill, Normal, Fast, Ultra
+- 3 Themes: Neon, Retro, Dark
+- 📱 Mobile-friendly with swipe controls
+- 🎮 On-screen D-pad for touch devices
+- 🔊 Sound effects & vibration
+- 🏆 Leaderboard & top scores
+- ⏱ Timer & live score tracking
+- ⌨️ Keyboard controls (WASD / Arrow keys)
+- ⏸ Pause / Restart anytime
+- 📴 Offline-ready (PWA)
 
-```bash
-python -m http.server 8000
-```
-
-Then open `http://localhost:8000` in your browser.
-
-### Share it with anyone (mobile-friendly link)
-
-#### Easiest (no account): Netlify Drop
-
-1. Open [Netlify Drop](https://app.netlify.com/drop)
-2. Drag-and-drop this whole folder (or select the files):
-   - `index.html`
-   - `styles.css`
-   - `script.js`
-   - `manifest.webmanifest`
-   - `sw.js`
-   - `icon.svg`
-3. Netlify will give you a public HTTPS URL. Send that link to anyone — it will work on mobile.
-
-#### GitHub Pages (requires GitHub account)
-
-1. Create a new GitHub repository (public)
-2. Upload the same files above
-3. In repo settings → **Pages** → set source to your branch/root
-4. GitHub will give you a public URL to share
-
-### Controls
-
-- **Move**: Arrow keys or WASD
-- **Pause/Resume**: Space
-- **Restart**: R
-- **Mobile**: Swipe on the board (tap to start)
-
+Built with ❤️ by Ansh — No installs needed!
